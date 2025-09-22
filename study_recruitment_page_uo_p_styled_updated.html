@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UoP Study: Participant Information & Expression of Interest</title>
+  <meta name="description" content="University of Portsmouth study participant information sheet and expression-of-interest form." />
+  <link rel="preload" as="image" href="UOP logo.png" />
+  <style>
+    /* ===== University of Portsmouth look & accessibility ===== */
+    :root{
+      --uop-blue:#1492ff;   /* accessible blue accent */
+      --uop-purple:#5a2a82; /* accessible purple accent */
+      --ink:#0b1220;        /* text */
+      --muted:#4b5563;      /* secondary text */
+      --bg:#ffffff;         /* background */
+      --card:#f8fafc;       /* surface */
+      --ring:#cbd5e1;       /* outlines */
+      --ok:#059669;         /* success */
+      --warn:#b45309;       /* warning */
+      --err:#b91c1c;        /* error */
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0f172a; --card:#111827; --ink:#e5e7eb; --muted:#a1a1aa; --ring:#1f2937; }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg); color:var(--ink); line-height:1.6;
+    }
+    a{color:var(--uop-blue)}
+    .skip-link{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
+    .skip-link:focus{left:16px; top:16px; width:auto; height:auto; padding:8px 12px; background:#fff; border:2px solid var(--uop-blue); border-radius:8px; z-index:1000}
+
+    .container{max-width:1100px; margin:24px auto 48px; padding:0 16px}
+    header.hero{display:flex; align-items:center; gap:16px; padding:16px; border:1px solid var(--ring); border-radius:16px; background:linear-gradient(135deg, rgba(20,146,255,.08), rgba(90,42,130,.08));}
+    .brand{display:flex; align-items:center; gap:16px}
+    .brand img{width:64px; height:auto}
+    .brand h1{margin:0; font-size:clamp(1.25rem, 1.8vw + .9rem, 2rem)}
+    .sub{margin:2px 0 0; color:var(--muted)}
+
+    .grid{display:grid; grid-template-columns:1fr; gap:20px; margin-top:16px}
+    @media (min-width: 980px){ .grid{grid-template-columns: 2fr 1fr;} }
+
+    .card{background:var(--card); border:1px solid var(--ring); border-radius:16px; overflow:hidden}
+    .card > .hd{padding:18px 20px; background:linear-gradient(90deg, rgba(90,42,130,.10), rgba(20,146,255,.10)); border-bottom:1px solid var(--ring)}
+    .card > .hd h2{margin:0; font-size:1.15rem}
+    section.content{padding:18px 20px}
+    h3{margin:18px 0 8px; font-size:1.05rem}
+    ul{padding-left:1.2rem}
+
+    .panel{background:#fff; border:1px solid var(--ring); border-radius:12px; padding:14px}
+    @media (prefers-color-scheme: dark){ .panel{background:#0b1020} }
+
+    .elig li{margin:.5rem 0}
+
+    .field{display:flex; flex-direction:column; gap:8px; margin:14px 0}
+    label{font-weight:700}
+    input[type="email"], textarea{
+      background:#fff; color:inherit; border:2px solid var(--ring); border-radius:10px; padding:12px 14px; font-size:1rem; outline:none;
+    }
+    @media (prefers-color-scheme: dark){ input[type="email"], textarea{background:#0a0f1d} }
+    input[type="email"]:focus, textarea:focus{border-color:var(--uop-blue); box-shadow:0 0 0 3px rgba(20,146,255,.25)}
+    .input-hint{font-size:.92rem; color:var(--muted)}
+    .error-txt{color:var(--err)}
+
+    .checks{display:flex; flex-direction:column; gap:10px}
+    .check{display:flex; gap:12px; align-items:flex-start}
+    .check input{margin-top:2px}
+
+    .actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:10px}
+    button{
+      appearance:none; border:0; border-radius:999px; padding:12px 18px; font-weight:800; letter-spacing:.01em; cursor:not-allowed; opacity:.6;
+      background:linear-gradient(180deg, var(--uop-blue), var(--uop-purple)); color:#fff; box-shadow:0 6px 20px rgba(20,146,255,.25);
+      transition:opacity .2s ease, transform .05s ease;
+    }
+    button.enabled{cursor:pointer; opacity:1}
+    button.enabled:active{transform:translateY(1px)}
+
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:10px 12px; border:1px dashed var(--ring); border-radius:10px; background:#fff; font-size:.95rem}
+    .success{color:#065f46; border-color:#065f46; background:rgba(5,150,105,.08)}
+    .warn{color:#78350f; border-color:#78350f; background:rgba(245,158,11,.1)}
+
+    footer{margin-top:20px; padding:16px 20px; border:1px solid var(--ring); border-radius:12px; color:var(--muted); font-size:.95rem}
+
+    /* Motion safety */
+    @media (prefers-reduced-motion: reduce){
+      *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <a href="#apply" class="skip-link">Skip to eligibility & form</a>
+  <main class="container" role="main">
+    <header class="hero" role="banner" aria-label="University of Portsmouth">
+      <div class="brand">
+        <img src="UOP logo.png" alt="University of Portsmouth logo" />
+        <div>
+          <h1>Participant Information & Expression of Interest</h1>
+          <p class="sub">University of Portsmouth · School of Psychology, Sport & Health Sciences</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid" role="document" aria-label="Study information and application">
+
+      <!-- LEFT: Participant Information Sheet (UoP content) -->
+      <article class="card" aria-labelledby="pis-hd">
+        <div class="hd"><h2 id="pis-hd">Participant Information Sheet</h2></div>
+        <section class="content" id="pis-content">
+          <h3>Title of Project</h3>
+          <p><strong>The Effects of LEA in Female Athletes on Key Performance Indicators in Individual Sports</strong></p>
+
+          <h3>Research Team & Contacts</h3>
+          <p><strong>Researcher:</strong> Mahmoud Abu Al-Ruz, PhD Researcher, School of Psychology, Sport and Health Sciences. Tel: 023928496395 · Email: <a href="mailto:mahd.abualruz@port.ac.uk">mahd.abualruz@port.ac.uk</a></p>
+          <p><strong>Supervisors:</strong><br />
+            Dr. Joseph Moore, Programme Lead (Sport and Health Sciences). Tel: 02392 846398 · Email: <a href="mailto:joseph.moore@port.ac.uk">joseph.moore@port.ac.uk</a><br />
+            Dr. Tim Exell, Senior Lecturer. Tel: 02392 845179 · Email: <a href="mailto:tim.exell@port.ac.uk">tim.exell@port.ac.uk</a>
+          </p>
+          <p><strong>Ethics Committee Reference:</strong> SHFEC 2025-018B</p>
+
+          <h3>Invitation</h3>
+          <p>I am Mahmoud Abualruz, a PhD researcher at the University of Portsmouth, supervised by Dr. Joseph Moore and Dr. Tim Exell. This study investigates the impact of low energy availability (LEA) on female athletes' performance and recovery. Participation is voluntary. Please read this sheet carefully and ask any questions; a consent form will be sent 48 hours after receipt of this document.</p>
+
+          <h3>Study Summary</h3>
+          <p>This study examines the effects of LEA on key performance indicators in female athletes—specifically gymnasts and swimmers, while welcoming participants from all university sports. Eligible participants are active female athletes aged ≥18 years competing at any level.</p>
+          <p>Participation involves one laboratory visit (~2 hours) at the University of Portsmouth biomechanics facilities to complete physical assessments and questionnaires. Findings may inform strategies that reduce the risk and impact of LEA in sport.</p>
+
+          <div class="panel" role="region" aria-label="Eligibility criteria (detailed)">
+            <strong>Inclusion criteria</strong>
+            <ul>
+              <li>Female athlete, aged 18 years or older</li>
+              <li>Has competed at any level at least once since January 2023 and completed the competition (final score available)</li>
+              <li>Currently training in the UK</li>
+              <li>Able to communicate in English</li>
+            </ul>
+            <strong>Exclusion criteria</strong>
+            <ul>
+              <li>Currently injured</li>
+              <li>Unable to communicate in English</li>
+            </ul>
+          </div>
+
+          <h3>Purpose</h3>
+          <p>The study evaluates how energy availability relates to performance using laboratory-based movement tasks and force plates that quantify force–time characteristics.</p>
+
+          <h3>What will happen if I take part?</h3>
+          <p>After you provide consent (online form issued 48 hours after this information), the research team will schedule a morning laboratory visit (rested and fasted). Water is permitted but avoid high volumes in the hour prior to testing. If you walked/jogged/cycled >5 minutes to the lab, a 45-minute rest will precede testing. Please arrive &ge;12 hours fasted and having avoided strenuous exercise for 24 hours.</p>
+          <ul>
+            <li><strong>InBody 270</strong> at Ravelin Sports Centre: ~15 seconds, non-invasive bioelectrical impedance to obtain body composition; you will receive your results via the InBody app.</li>
+            <li><strong>Resting Metabolic Rate (RMR):</strong> 15–25 minutes supine with a breath mask connected to a gas analyser to estimate resting energy expenditure.</li>
+            <li><strong>Snack break (optional):</strong> Light snack (e.g., fruit/veg) and water.</li>
+            <li><strong>Validated online questionnaire:</strong> ~15 minutes; covers training, injury history, GI function, mood/stress, diet and relationship with food, and menstrual health. Questions about menstrual cycle and conception attempts will be asked by a female researcher.</li>
+            <li><strong>Biomechanics lab tests:</strong> marker-based motion capture of lower body with reflective markers (requires fitted clothing/skin access and researcher palpation of anatomical landmarks). A third person can be present on request.
+              <ul>
+                <li>Isometric Mid-Thigh Pull (IMTP) fatigue protocol (10–15 min)</li>
+                <li>Drop Jump Test ×10 (~2 min)</li>
+                <li>Counter-Movement Jump Test ×3 (~2 min)</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>Risks & burden</h3>
+          <p>Some questionnaire items may feel sensitive (e.g., menstrual health, relationship with food). Support links will be provided throughout and at the end. Physical testing carries a low risk of injury; tests will be demonstrated by trained staff with practice trials, crash-mat provision, and a first-aid-trained team member present. An independent first-aider within the School will be on call.</p>
+
+          <h3>Benefits</h3>
+          <p>Participants will receive education about energy availability, access support resources, and retain their InBody results, which may inform training and wellbeing.</p>
+
+          <h3>Expenses & payments</h3>
+          <p>£50 upon completion of all testing, payable via BACS (payee name must match participant name).</p>
+
+          <h3>Data collected</h3>
+          <ul>
+            <li>Questionnaire responses (age, training/exercise, injury history, GI function, mood/stress, diet/relationship with food, menstrual health)</li>
+            <li>RMR variables (oxygen consumption, carbon dioxide production)</li>
+            <li>InBody anthropometrics (e.g., muscle mass, fat mass, bone-related measures) for predicted RMR</li>
+            <li>Performance outputs (lower-limb power, reactive strength, fatigue indices)</li>
+          </ul>
+
+          <h3>Confidentiality & data protection</h3>
+          <p>All study data will be anonymised; no identifying information will be recorded with responses. Anonymised data may be presented at conferences and published in theses, journals, or books. Queries about data processing may be directed to the University’s Data Protection Officer (information-matters@port.ac.uk, +44 23 9284 3642). Participants retain rights under UK GDPR; however, fully anonymised research data cannot typically be withdrawn once collected and analysed.</p>
+
+          <h3>Withdrawal</h3>
+          <p>Participation is voluntary. You may stop at any time before or during testing without giving a reason. Data recorded during testing will be deleted immediately upon withdrawal. After you leave the testing site, data become anonymised and cannot be destroyed.</p>
+
+          <h3>Problems or complaints</h3>
+          <p>In the first instance, contact the researchers (details above). If unresolved, contact the Head of School, Dr. Mike Rayner (mike.rayner@port.ac.uk, +44 23 9284 5164). If still unresolved, contact the University Complaints Officer (+44 23 9284 3642, complaintsadvice@port.ac.uk).</p>
+
+          <h3>Funding & review</h3>
+          <p>Funded by Al-Ahliyya Amman University as part of a PhD sponsorship at the University of Portsmouth. No financial reward is received by the researchers. Reviewed and approved by the SHFEC Faculty Ethics Committee (favourable opinion).</p>
+
+          <p><em>Thank you for taking time to read this information sheet and for considering volunteering for this research.</em></p>
+
+          <div class="panel" aria-label="Consent to be contacted">
+            <strong>Consent to be contacted</strong>
+            <p>By submitting your email below you consent to be contacted with further information about the study. This is not a commitment to participate.</p>
+          </div>
+        </section>
+      </article>
+
+      <!-- RIGHT: Eligibility + Expression of Interest -->
+      <aside class="card" aria-labelledby="apply-hd">
+        <div class="hd"><h2 id="apply-hd">Check Eligibility & Submit Interest</h2></div>
+        <section class="content" id="apply">
+          <p class="input-hint">Confirm the following to register interest. These help determine provisional eligibility; the research team will confirm final eligibility.</p>
+          <ul class="elig checks" id="elig-list">
+            <li class="check"><input type="checkbox" id="e1" required />
+              <label for="e1">I am a <strong>female athlete</strong> aged <strong>18 years or older</strong>.</label>
+            </li>
+            <li class="check"><input type="checkbox" id="e2" required />
+              <label for="e2">I have <strong>competed at any level at least once since January 2023</strong> and completed the competition.</label>
+            </li>
+            <li class="check"><input type="checkbox" id="e3" required />
+              <label for="e3">I am <strong>currently training in the UK</strong>.</label>
+            </li>
+            <li class="check"><input type="checkbox" id="e4" required />
+              <label for="e4">I can <strong>communicate in English</strong>.</label>
+            </li>
+            <li class="check"><input type="checkbox" id="e5" required />
+              <label for="e5">I am <strong>not currently injured</strong>.</label>
+            </li>
+            <li class="check"><input type="checkbox" id="e6" required />
+              <label for="e6">I consent to the <strong>use of my email</strong> solely to contact me about this study and understand I can withdraw this consent at any time.</label>
+            </li>
+          </ul>
+
+          <form id="interest-form" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="email-help email-err" />
+              <div id="email-help" class="input-hint">An email draft to the research team will include your address and the eligibility confirmations.</div>
+              <div id="email-err" class="error-txt" aria-live="polite" hidden>Please enter a valid email address.</div>
+            </div>
+
+            <details class="field">
+              <summary class="input-hint">Optional message to the research team</summary>
+              <textarea id="message" name="message" rows="4" placeholder="Add relevant info (e.g., sport, typical training load, best times to contact)…"></textarea>
+            </details>
+
+            <div class="actions">
+              <button type="submit" id="apply-btn" aria-disabled="true">Apply / Register Interest</button>
+              <span id="status" class="input-hint" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <p class="input-hint" style="margin-top:14px">This page opens your email app with a prepared message. If no email app is configured, a copy of the message will be placed on your clipboard so you can paste it manually.</p>
+          <div id="copy-fallback" class="badge warn" style="display:none">Email draft blocked. The prepared message has been copied — paste it into a new email to <strong>mahd.abualruz@port.ac.uk</strong>.</div>
+
+          <div class="panel" style="margin-top:14px">
+            <strong>Privacy notice</strong>
+            <p class="input-hint">Your email is used only to contact you about this study and is not linked to anonymised study data. Do not include sensitive health information in the optional message.</p>
+          </div>
+        </section>
+      </aside>
+
+    </div>
+
+    <footer role="contentinfo">
+      <div><strong>Queries:</strong> <a href="mailto:mahd.abualruz@port.ac.uk">mahd.abualruz@port.ac.uk</a> · School of Psychology, Sport &amp; Health Sciences, University of Portsmouth</div>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="container">
+      <p class="badge warn">JavaScript is required to enable the Apply button and prepare the email draft.</p>
+    </div>
+  </noscript>
+
+  <script>
+    (function(){
+      const emailTo = 'mahd.abualruz@port.ac.uk';
+      const form = document.getElementById('interest-form');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+      const applyBtn = document.getElementById('apply-btn');
+      const status = document.getElementById('status');
+      const emailErr = document.getElementById('email-err');
+      const eligChecks = Array.from(document.querySelectorAll('#elig-list input[type="checkbox"]'));
+      const fallback = document.getElementById('copy-fallback');
+
+      function validate(){
+        const emailOk = email.validity.valid && email.value.trim().length > 5;
+        emailErr.hidden = emailOk;
+        const eligOk = eligChecks.every(c => c.checked);
+        const ok = emailOk && eligOk;
+        applyBtn.classList.toggle('enabled', ok);
+        applyBtn.setAttribute('aria-disabled', ok ? 'false' : 'true');
+        return ok;
+      }
+
+      function makeMailto(){
+        const subj = encodeURIComponent('Study Participation Interest');
+        const eligLines = eligChecks.map((c)=>`[${c.checked? '✔' : '✘'}] ${document.querySelector('label[for="'+c.id+'"]').innerText.trim()}`);
+        const bodyParts = [
+          'Hello,',
+          '',
+          'I would like to register my interest in participating in the study.',
+          '',
+          'My contact email: ' + email.value.trim(),
+          '',
+          'Eligibility confirmations:',
+          ...eligLines,
+        ];
+        if (message && message.value.trim()){
+          bodyParts.push('', 'Optional message:', message.value.trim());
+        }
+        bodyParts.push('', '— Automatically generated from the study page');
+        const body = encodeURIComponent(bodyParts.join('\n'));
+        return `mailto:${emailTo}?subject=${subj}&body=${body}`;
+      }
+
+      function copyToClipboard(text){
+        try{ navigator.clipboard.writeText(text); }catch(e){}
+      }
+
+      function openMailClient(href){
+        const a = document.createElement('a');
+        a.href = href;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(()=>{ document.body.removeChild(a); }, 0);
+      }
+
+      eligChecks.forEach(c=>c.addEventListener('change', validate));
+      email.addEventListener('input', validate);
+
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+        status.textContent='';
+        fallback.style.display='none';
+        if(!validate()){
+          status.textContent = 'Please confirm all items and enter a valid email.';
+          return;
+        }
+        const href = makeMailto();
+        const plain = decodeURIComponent(href.split('body=')[1]||'');
+        copyToClipboard(`To: ${emailTo}\nSubject: Study Participation Interest\n\n${plain}`);
+        try{
+          openMailClient(href);
+          status.textContent = 'Opening your email app… If nothing happens, paste the copied message into an email to '+emailTo+'.';
+        }catch(err){
+          fallback.style.display='inline-flex';
+          status.textContent = 'Please paste the copied message into your email app and send to '+emailTo+'.';
+        }
+      });
+
+      // Initial state
+      validate();
+    })();
+  </script>
+</body>
+</html>
